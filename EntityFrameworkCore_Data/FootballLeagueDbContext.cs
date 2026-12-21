@@ -10,7 +10,9 @@ namespace EntityFrameworkCore.Data
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             base.OnConfiguring(optionsBuilder);
-            optionsBuilder.UseSqlServer("Server=localhost;Database=FootballLeagueDb;Trusted_Connection=True;");
+
+            var connString = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=FootballLeagueDb;Integrated Security=True;Connect Timeout=30;Encrypt=True;Trust Server Certificate=False;Application Intent=ReadWrite;Multi Subnet Failover=False;Command Timeout=30";
+            optionsBuilder.UseSqlServer(connString);
         }
     }
 }
