@@ -1,3 +1,5 @@
 <Solution>
-  <Project Path="EntityFrameworkCore_ConsoleApp/EntityFrameworkCore_ConsoleApp.csproj" />
+  <Project Path="EntityFrameworkCore.Domain/EntityFrameworkCore.Domain.csproj" />
+  <Project Path="EntityFrameworkCore_ConsoleApp/EntityFrameworkCore.Console.csproj" />
+  <Project Path="EntityFrameworkCore_Data/EntityFrameworkCore.Data.csproj" />
 </Solution>
