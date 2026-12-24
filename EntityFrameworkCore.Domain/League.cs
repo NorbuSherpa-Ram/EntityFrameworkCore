@@ -1,8 +1,11 @@
-﻿namespace EntityFrameworkCore.Domain
+﻿using EntityFrameworkCore.Domain.Common;
+
+namespace EntityFrameworkCore.Domain
 {
-    public class League
+    public class League : BaseDomain
     {
-        public int Id { get; set; }
         public string LeagueName { get; set; }
+
+        public IEnumerable<Team> TeamList { get; set; }
     }
 }
