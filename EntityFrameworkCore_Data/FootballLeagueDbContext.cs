@@ -1,5 +1,6 @@
 ﻿using EntityFrameworkCore.Domain;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 namespace EntityFrameworkCore.Data
 {
     public class FootballLeagueDbContext : DbContext
@@ -12,7 +13,9 @@ namespace EntityFrameworkCore.Data
             base.OnConfiguring(optionsBuilder);
 
             var connString = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=FootballLeagueDb;Integrated Security=True;Connect Timeout=30;Encrypt=True;Trust Server Certificate=False;Application Intent=ReadWrite;Multi Subnet Failover=False;Command Timeout=30";
-            optionsBuilder.UseSqlServer(connString);
+            optionsBuilder.UseSqlServer(connString)
+                .LogTo(Console.WriteLine, new[] { DbLoggerCategory.Database.Command.Name }, LogLevel.Information)
+                .EnableSensitiveDataLogging();
         }
     }
 }
