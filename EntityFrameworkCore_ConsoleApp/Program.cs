@@ -12,6 +12,17 @@ namespace EntityFrameworkCore.Console
             //SAVING DATA INTO DATABASE
             //League league = AddNewData();
 
+            Team newTeam = new Team
+            {
+                TeamName = "Real Madrid",
+                LeagueId = 1,
+                Coach = new Coach { Name = "Carlo Ancelotti" }
+            };
+
+            await context.Teams.AddAsync(newTeam);
+            await context.SaveChangesAsync();
+
+
             //FilterData();
             //await FilterData();
 
@@ -22,6 +33,33 @@ namespace EntityFrameworkCore.Console
             //await GetDataThatContain();
 
             //DELETE DATA FROM DATABASE//by default delete behavior is cascade delete,
+            //await DeleteData();
+
+            //RETREAVE DATA FROM MULTIPLE TEBLE WITH SINGE COMMAND 
+            await IncludeCommand();
+        }
+
+        private static async Task IncludeCommand()
+        {
+            //Basically it join the table 
+            //I can use Multiple .Include with each condition as well 
+            //get data form league table and include team table data as well 
+            //if i filter league it will inlcude only teams that belong to that league
+            //if keep tracking it will tack all the data and even though second(explecilty including and it ) and last query not including league it will include 
+            var leagueWithTeams = await context.Leagues.AsNoTracking().Include(l => l.TeamList).ToListAsync();
+            var teamAndLeague = await context.Teams.AsNoTracking().Where(t => t.Id == 1).Include(t => t.League).FirstOrDefaultAsync();
+            var teamAndCoach = await context.Teams.AsNoTracking().Where(t => t.Id == 1).Include(t => t.Coach).FirstOrDefaultAsync();
+
+            //then include allows to access then child property of the included entity. 
+            var teamCoachThenIncludeClindOfCoach = await context.Teams.AsNoTracking()
+                .Where(t => t.Id == 1)
+                .Include(t => t.HomeMatcheList).ThenInclude(i => i.AwayTeam)
+                .Include(t => t.AwayMatcheList).ThenInclude(i => i.HomeTeam)
+                .FirstOrDefaultAsync();
+        }
+
+        private static async Task DeleteData()
+        {
             //so when we delete a league, all teams associated with that league will also be deleted.
             //we change that by change OnDelete Behaviour in the migration file. and may be have differetn way as well 
             var league = await context.Leagues.Where(l => l.Id == 4).FirstOrDefaultAsync();

@@ -8,6 +8,7 @@ namespace EntityFrameworkCore.Data
         public DbSet<Team> Teams { get; set; }
         public DbSet<League> Leagues { get; set; }
         public DbSet<Match> Matches { get; set; }
+        public DbSet<Coach> Coaches { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
@@ -39,7 +40,7 @@ namespace EntityFrameworkCore.Data
                 .OnDelete(DeleteBehavior.Restrict);
 
             //OR FORM MATCH TO TEAM RELATIONSHIP
-          
+
             //modelBuilder.Entity<Match>()
             //    .HasOne(m => m.HomeTeam)
             //    .WithMany(t => t.HomeMatcheList)

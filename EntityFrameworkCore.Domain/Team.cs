@@ -16,6 +16,7 @@ namespace EntityFrameworkCore.Domain
         // the related League when accessed. Without lazy loading, use Include().
         public virtual League League { get; set; }
 
+        public virtual Coach Coach { get; set; }
 
         public IEnumerable<Match> HomeMatcheList { get; set; }
         public IEnumerable<Match> AwayMatcheList { get; set; }
