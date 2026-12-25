@@ -1,5 +1,6 @@
 ﻿using EntityFrameworkCore.Data;
 using EntityFrameworkCore.Domain;
+using EntityFrameworkCore.Domain.DTO;
 using Microsoft.EntityFrameworkCore;
 namespace EntityFrameworkCore.Console
 {
@@ -12,15 +13,15 @@ namespace EntityFrameworkCore.Console
             //SAVING DATA INTO DATABASE
             //League league = AddNewData();
 
-            Team newTeam = new Team
-            {
-                TeamName = "Real Madrid",
-                LeagueId = 1,
-                Coach = new Coach { Name = "Carlo Ancelotti" }
-            };
+            //Team newTeam = new Team
+            //{
+            //    TeamName = "Real Madrid",
+            //    LeagueId = 1,
+            //    Coach = new Coach { Name = "Carlo Ancelotti" }
+            //};
 
-            await context.Teams.AddAsync(newTeam);
-            await context.SaveChangesAsync();
+            //await context.Teams.AddAsync(newTeam);
+            //await context.SaveChangesAsync();
 
 
             //FilterData();
@@ -37,6 +38,28 @@ namespace EntityFrameworkCore.Console
 
             //RETREAVE DATA FROM MULTIPLE TEBLE WITH SINGE COMMAND 
             await IncludeCommand();
+
+            //PROJECTION QUERY
+            //CAN CONVERT THE DATA INTO ANY TYPE LIKE DTO OR ANONYMOUS TYPE
+            var teamName = await context.Teams.AsNoTracking().Select(t => t.TeamName).ToListAsync();
+            foreach (var item in teamName)
+                System.Console.WriteLine($"Team Name: {item}");
+
+            //Even though we are not including the related entities in the query,
+            // Accessing navigation properties inside Select() causes EF Core to
+            // translate them into SQL JOINs at query time — a single query.
+            // No entities are materialized, no tracking, no lazy loading proxies involved.
+            // AsNoTracking() makes lazy loading impossible anyway.
+            var teamDetail = await context.Teams.AsNoTracking().
+                Select(t => new TeamDetail
+                {
+                    TeamName = t.TeamName,
+                    CoachName = t.Coach.Name,
+                    LeagueName = t.League.LeagueName
+                }).ToListAsync();
+
+            foreach (var item in teamDetail)
+                System.Console.WriteLine($"Team Name: {item.TeamName}, Coach Name: {item.CoachName}, League Name: {item.LeagueName}");
         }
 
         private static async Task IncludeCommand()
