@@ -37,9 +37,40 @@ namespace EntityFrameworkCore.Console
             //await DeleteData();
 
             //RETREAVE DATA FROM MULTIPLE TEBLE WITH SINGE COMMAND 
-            await IncludeCommand();
+            //await IncludeCommand();
 
             //PROJECTION QUERY
+            //await Projection();
+
+            //FILTER DATE WITH BASE ON DATA IT CONTAIN IN ANOTHER TABLE
+           // await FilteringDataWithRelatedTableDataContain();
+
+        }
+
+        private static async Task FilteringDataWithRelatedTableDataContain()
+        {
+            //this is not inlcudign the data form the team table but it is filtering the league table based on the team table data
+            //so it try to access teamDate like item.Teamlist it will not get the date since it is not included but it will filter the league table based on the team table data
+            var leagueWithTeamContaining = await context.Leagues.AsNoTracking()
+                .Where(l => l.TeamList.Any(x => x.TeamName.Contains("Real")))
+                .ToListAsync();
+
+            foreach (var item in leagueWithTeamContaining)
+                System.Console.WriteLine($"League Id: {item.Id}, League Name: {item.LeagueName}");
+
+            //this filter team base on the league table data and it is including the league table data as well
+            //so we can access the league table data as well since it is included in the query
+            var teamWithLeagueContaining = await context.Teams.AsNoTracking()
+                .Where(t => t.League.LeagueName.Contains("Pre"))
+                .Include(t => t.League)
+                .ToListAsync();
+
+            foreach (var item in teamWithLeagueContaining)
+                System.Console.WriteLine($"Team Id: {item.Id}, Team Name: {item.TeamName}, League Name: {item.League.LeagueName}");
+        }
+
+        private static async Task Projection()
+        {
             //CAN CONVERT THE DATA INTO ANY TYPE LIKE DTO OR ANONYMOUS TYPE
             var teamName = await context.Teams.AsNoTracking().Select(t => t.TeamName).ToListAsync();
             foreach (var item in teamName)
