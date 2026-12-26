@@ -16,7 +16,7 @@ partial class FootballLeagueDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261224133308_CoachMigration";
+    public override string LastMigrationId => "20261226143437_DefaultDataMigration";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -48,6 +48,33 @@ partial class FootballLeagueDbContextModelSnapshot : ModelSnapshot
                     .HasFilter("[TeamId] IS NOT NULL");
 
                 b.ToTable("Coaches");
+
+                b.HasData(
+                    new
+                    {
+                        Id = 1,
+                        Name = "Jurgen Klopp"
+                    },
+                    new
+                    {
+                        Id = 2,
+                        Name = "Pep Guardiola"
+                    },
+                    new
+                    {
+                        Id = 3,
+                        Name = "Carlo Ancelotti"
+                    },
+                    new
+                    {
+                        Id = 4,
+                        Name = "Zinedine Zidane"
+                    },
+                    new
+                    {
+                        Id = 5,
+                        Name = "Jose Mourinho"
+                    });
             });
 
         modelBuilder.Entity("EntityFrameworkCore.Domain.League", b =>
@@ -64,6 +91,23 @@ partial class FootballLeagueDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("Id");
 
                 b.ToTable("Leagues");
+
+                b.HasData(
+                    new
+                    {
+                        Id = 1,
+                        LeagueName = "English Premier League"
+                    },
+                    new
+                    {
+                        Id = 2,
+                        LeagueName = "La Liga"
+                    },
+                    new
+                    {
+                        Id = 3,
+                        LeagueName = "Bundesliga"
+                    });
             });
 
         modelBuilder.Entity("EntityFrameworkCore.Domain.Match", b =>
@@ -111,6 +155,26 @@ partial class FootballLeagueDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("LeagueId");
 
                 b.ToTable("Teams");
+
+                b.HasData(
+                    new
+                    {
+                        Id = 1,
+                        LeagueId = 1,
+                        TeamName = "Manchester United"
+                    },
+                    new
+                    {
+                        Id = 2,
+                        LeagueId = 1,
+                        TeamName = "Liverpool"
+                    },
+                    new
+                    {
+                        Id = 3,
+                        LeagueId = 2,
+                        TeamName = "Real Madrid"
+                    });
             });
 
         modelBuilder.Entity("EntityFrameworkCore.Domain.Coach", b =>
